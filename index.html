@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIN Gate - Rangoli AI Entry</title>
+  <style>
+    /* Body and general container */
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: radial-gradient(circle at top left, #020024, #090979, #00d4ff);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Animated Rangoli background */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle, #ff0099, #00ffff, #ffff00, #ff00ff, #00ff99);
+      background-size: 400% 400%;
+      animation: rangoliAnim 20s linear infinite;
+      z-index: -1;
+      filter: blur(100px);
+    }
+
+    @keyframes rangoliAnim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      background: rgba(0,0,0,0.5);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 0 40px rgba(0,255,255,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: 32px;
+      text-shadow: 0 0 15px #00ffff;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-style: italic;
+      animation: glowHint 2s infinite alternate;
+    }
+
+    @keyframes glowHint {
+      0% { text-shadow: 0 0 5px #ffd700; }
+      100% { text-shadow: 0 0 20px #ff0; }
+    }
+
+    input[type="password"] {
+      padding: 14px 18px;
+      width: 85%;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 16px;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input[type="password"]:focus {
+      background: rgba(0,255,255,0.2);
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: #00ffff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 0 10px #00ffff;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00ffff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-bottom: 16px;
+      color: #ffd700;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    /* Main content after unlock */
+    #main-content {
+      margin-top: 20px;
+      text-align: left;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.05);
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+      transition: transform 0.3s;
+    }
+
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- PIN Gate -->
+    <div id="pin-gate">
+      <h1>🔒 Enter PIN</h1>
+      <p class="hint">Hint: Find the code hidden in the Rangoli!</p>
+      <p class="message" id="message">Please enter the PIN to unlock the site.</p>
+      <input type="password" id="pin-input" placeholder="Enter PIN">
+      <br>
+      <button onclick="checkPin()">Unlock</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden">
+      <h1>🎉 Welcome!</h1>
+      <div class="content-card">
+        <h3>AI Photo Booth</h3>
+        <p>Scan your wristband QR to enter the AI Photo Booth.</p>
+      </div>
+      <div class="content-card">
+        <h3>Games Zone</h3>
+        <p>Try our AI-Powered Entry Game and fun challenges.</p>
+      </div>
+      <div class="content-card">
+        <h3>Live Feed</h3>
+        <p>See the live participant stats and leaderboard.</p>
+      </div>
+      <button onclick="lockSite()">Lock & Return</button>
+    </div>
+  </div>
+
+  <script>
+    // Use AI in binary as PIN
+    const CORRECT_PIN = "0100000101001001"; // 'AI' in binary
+
+    function checkPin() {
+      const userInput = document.getElementById("pin-input").value.trim();
+      const messageEl = document.getElementById("message");
+
+      if(userInput === CORRECT_PIN){
+        document.getElementById("pin-gate").classList.add("hidden");
+        document.getElementById("main-content").classList.remove("hidden");
+      } else {
+        messageEl.textContent = `Incorrect PIN. Try again.`;
+      }
+
+      document.getElementById("pin-input").value = "";
+    }
+
+    function lockSite(){
+      document.getElementById("main-content").classList.add("hidden");
+      document.getElementById("pin-gate").classList.remove("hidden");
+      document.getElementById("message").textContent = "Please enter the PIN to unlock the site.";
+    }
+  </script>
+
+</body>
+</html>
